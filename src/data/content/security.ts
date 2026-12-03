@@ -426,9 +426,9 @@ export const securityLessons: Lesson[] = [
     oneLiner:
       "AWS Certificate Manager (ACM) provisions and manages free public TLS/SSL certificates for supported AWS services, with automatic renewal.",
     englishExplanation:
-      "ACM lets you request a public TLS certificate for your domain at no cost, then attach it to services like CloudFront, an Application/Network Load Balancer, or API Gateway to enable HTTPS. Instead of buying a certificate from a third-party certificate authority, manually installing it, and remembering to renew it before it expires (a classic source of embarrassing production outages), ACM handles domain validation and automatically renews the certificate before it expires, as long as the certificate stays attached to a supported, in-use resource and domain validation stays intact.\n\nThe key limitation to remember is that ACM certificates cannot be exported or installed directly on an EC2 instance's own web server — they only work when attached to the specific AWS services that integrate with ACM (CloudFront, ELB types, API Gateway, and a few others). If you need a certificate installed directly inside an EC2 instance's OS-level web server (e.g., Apache/Nginx config), you need a certificate from a traditional CA (or AWS Private CA for private/internal certificates), not a public ACM certificate.",
+      "ACM lets you request a public TLS certificate for your domain at no cost, then attach it to services like CloudFront, an Application/Network Load Balancer, or API Gateway to enable HTTPS. Instead of buying a certificate from a third-party certificate authority, manually installing it, and remembering to renew it before it expires (a classic source of embarrassing production outages), ACM handles domain validation and automatically renews the certificate before it expires, as long as the certificate stays attached to a supported, in-use resource and domain validation stays intact.\n\nThe key limitation to remember is that a standard (free) ACM public certificate cannot be exported or installed on an EC2 instance's own web server — it only works when attached to the AWS services that integrate with ACM (CloudFront, ELB, API Gateway, and a few others). Since June 2025 you can request an exportable public certificate, for a fee, and install it on EC2, containers or on-premises servers; certificates not requested as exportable stay non-exportable. Many practice questions predate this and expect the integrated-service answer.",
     taglishExplanation:
-      "Si ACM, libreng TLS/SSL certificate para sa domain mo, na kayang i-attach mo sa CloudFront, ALB/NLB, o API Gateway para magkaroon ng HTTPS. Ang ganda pa, automatic ang renewal — hindi mo na kailangang alalahanin na mag-expire ang certificate mo (common cause ng downtime 'yan). Pero tandaan: hindi mo pwedeng i-download at i-install ang ACM certificate diretso sa loob ng EC2 instance mo — gumagana lang siya kapag naka-attach sa mga supported AWS service.",
+      "Si ACM, libreng TLS/SSL certificate para sa domain mo, na kayang i-attach mo sa CloudFront, ALB/NLB, o API Gateway para magkaroon ng HTTPS. Ang ganda pa, automatic ang renewal — hindi mo na kailangang alalahanin na mag-expire ang certificate mo (common cause ng downtime 'yan). Pero tandaan: ang libreng standard na ACM certificate ay hindi mada-download sa EC2 — gumagana lang kapag naka-attach sa supported AWS service. Mula June 2025, may bayad na exportable certificate na puwedeng i-install sa EC2 o on-premises.",
     analogy:
       "ACM is like a free, auto-renewing ID badge system tied to specific building entrances (CloudFront, ALB, API Gateway) — the badge renews itself automatically as long as you keep using it at one of those doors, but you can't take the badge home and use it on your own private door (an EC2 instance's own web server).",
     whyItExists:
@@ -445,7 +445,7 @@ export const securityLessons: Lesson[] = [
       "Any workload wanting automatic certificate renewal without manual operations",
     ],
     poorUseCases: [
-      "Installing a certificate directly on an EC2 instance's own web server (Apache/Nginx) — ACM public certs are not exportable for that",
+      "Installing a certificate directly on an EC2 instance's own web server (Apache/Nginx) — standard ACM public certs are not exportable; that needs a paid exportable certificate",
       "Fully private, internal-only PKI hierarchies — that is a fit for AWS Private CA instead",
     ],
     alternatives: [
@@ -461,19 +461,19 @@ export const securityLessons: Lesson[] = [
     availability:
       "ACM certificates are regional except for CloudFront, which requires the certificate to be requested in the us-east-1 Region regardless of where the distribution's origin lives — a frequently tested detail.",
     security:
-      "ACM certificates enable HTTPS/TLS in transit, protecting data from eavesdropping and tampering between clients and your AWS edge/load balancer. Automatic renewal removes the human error risk of an expired certificate silently disabling HTTPS or causing a security warning to users. Private keys for ACM-managed certificates are managed by AWS and are not exportable, which is a security benefit (no key sprawl) but the reason they cannot be installed outside supported AWS integrations.",
+      "ACM certificates enable HTTPS/TLS in transit, protecting data from eavesdropping and tampering between clients and your AWS edge/load balancer. Automatic renewal removes the human error risk of an expired certificate silently disabling HTTPS or causing a security warning to users. Private keys for standard ACM certificates are managed by AWS and are not exportable, which is a security benefit (no key sprawl). Only certificates requested as exportable can be installed outside the integrated services.",
     pricingLogic:
       "Public certificates issued by ACM for use with integrated AWS services are free; you pay nothing for issuance or renewal. AWS Private CA (a related but separate service) does have its own cost if you need private certificates.",
     examKeywords: [
       "free TLS certificate",
       "automatic renewal",
       "CloudFront requires us-east-1",
-      "cannot export private key",
+      "standard certificates are not exportable",
       "HTTPS on ALB/CloudFront",
     ],
     examTraps: [
       "For CloudFront, the ACM certificate must be requested in us-east-1 no matter which Region the rest of the application runs in.",
-      "You cannot export an ACM public certificate to install it on an EC2 instance's own web server.",
+      "A standard ACM public certificate cannot be installed on EC2. Only one requested as exportable (paid, since June 2025) can.",
       "ACM does not provision certificates for arbitrary on-premises servers — it is scoped to specific AWS integrations.",
     ],
     architectureDiagram:
@@ -568,7 +568,7 @@ export const securityLessons: Lesson[] = [
     oneLiner:
       "Amazon Inspector automatically and continuously scans EC2 instances, container images in ECR, and Lambda functions for software vulnerabilities and unintended network exposure.",
     englishExplanation:
-      "Amazon Inspector performs automated vulnerability assessment: it scans EC2 instances (via the SSM agent) for known Common Vulnerabilities and Exposures (CVEs) in installed software packages and for network reachability issues (such as a port unexpectedly reachable from the internet), scans container images pushed to Amazon ECR for CVEs, and scans Lambda function code and its dependencies for known vulnerabilities. Rather than running a one-time scan, Inspector continuously monitors, so newly discovered vulnerabilities are flagged automatically even if the underlying resource hasn't changed — because Inspector re-evaluates whenever its vulnerability intelligence database updates.\n\nFindings come with a risk score to help you prioritize remediation, and integrate with Security Hub and EventBridge just like GuardDuty findings do.",
+      "Amazon Inspector performs automated vulnerability assessment: it scans EC2 instances (using the SSM agent, or agentlessly from EBS snapshots in hybrid scan mode) for known Common Vulnerabilities and Exposures (CVEs) in installed software packages and for network reachability issues (such as a port unexpectedly reachable from the internet), scans container images pushed to Amazon ECR for CVEs, and scans Lambda function code and its dependencies for known vulnerabilities. Rather than running a one-time scan, Inspector continuously monitors, so newly discovered vulnerabilities are flagged automatically even if the underlying resource hasn't changed — because Inspector re-evaluates whenever its vulnerability intelligence database updates.\n\nFindings come with a risk score to help you prioritize remediation, and integrate with Security Hub and EventBridge just like GuardDuty findings do.",
     taglishExplanation:
       "Si Inspector, automatic na sina-scan niya ang EC2 instances, container images sa ECR, at Lambda functions para maghanap ng known vulnerabilities (CVEs) sa mga naka-install na software, o kung may port na hindi dapat bukas sa internet. Hindi lang siya isang beses mag-scan — tuloy-tuloy siyang nagmo-monitor, kaya kahit hindi mo ginalaw ang server mo, kapag may bagong natuklasang vulnerability, ma-flag agad ito.",
     analogy:
@@ -615,7 +615,7 @@ export const securityLessons: Lesson[] = [
     ],
     examTraps: [
       "Inspector finds vulnerabilities; it does not detect active attacks in progress — that distinction versus GuardDuty is heavily tested.",
-      "Inspector needs the SSM agent on EC2 instances to scan them at the host level.",
+      "Agent-based EC2 scanning needs the SSM agent. Hybrid scan mode can also scan eligible unmanaged instances without an agent.",
     ],
     architectureDiagram:
       "EC2 (SSM agent) -----\\\nECR images -------------> Amazon Inspector -> Findings (risk score) -> Security Hub\nLambda functions ------/",

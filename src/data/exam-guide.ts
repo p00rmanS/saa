@@ -26,6 +26,7 @@ export const taskStatements: TaskStatement[] = [
       "Decide when to federate a directory service with IAM roles",
     ],
     lessonIds: [
+      "iam-cross-account-roles-external-id",
       "shared-responsibility-account-security",
       "iam-core",
       "iam-identity-center",
@@ -103,6 +104,8 @@ export const taskStatements: TaskStatement[] = [
       "Rotate encryption keys and renew certificates",
     ],
     lessonIds: [
+      "ransomware-data-protection-immutable-backups",
+      "s3-large-object-uploads-presigned-multipart",
       "aws-kms",
       "kms-envelope-encryption-key-types",
       "aws-certificate-manager",
@@ -140,6 +143,7 @@ export const taskStatements: TaskStatement[] = [
       "Use purpose-built services",
     ],
     lessonIds: [
+      "session-state-management-stateless-tiers",
       "scaling-statelessness-multi-tier",
       "microservices-event-driven-resilience-patterns",
       "amazon-api-gateway",
@@ -193,6 +197,7 @@ export const taskStatements: TaskStatement[] = [
       "Improve reliability of legacy applications that cannot change",
     ],
     lessonIds: [
+      "az-resilience-static-stability-zonal-shift",
       "high-availability",
       "fault-tolerance",
       "disaster-recovery-strategies",
@@ -235,6 +240,7 @@ export const taskStatements: TaskStatement[] = [
       "Match object, file and block storage to the workload",
     ],
     lessonIds: [
+      "s3-large-object-uploads-presigned-multipart",
       "amazon-s3",
       "amazon-ebs",
       "ebs-volume-types-snapshots",
@@ -335,6 +341,7 @@ export const taskStatements: TaskStatement[] = [
       "Select a load balancing strategy",
     ],
     lessonIds: [
+      "edge-compute-cloudfront-functions-lambda-edge",
       "amazon-vpc",
       "network-cidr-subnets-routing",
       "amazon-cloudfront",

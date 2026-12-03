@@ -71,7 +71,9 @@ import { deepDivesO } from "./content/deep-dives-o";
 import { deepDivesP } from "./content/deep-dives-p";
 import { deepDiveOPQuestions, deepDiveOPFlashcards } from "./content/deep-dives-op-questions";
 import { deepDivesQ } from "./content/deep-dives-q";
+import { deepDivesR } from "./content/deep-dives-r";
 import { deepDiveQQuestions, deepDiveQQFlashcards } from "./content/deep-dives-q-questions";
+import { deepDiveRQuestions, deepDiveRFlashcards } from "./content/deep-dives-r-questions";
 import { hardScenarioQuestions } from "./content/hard-scenarios-questions";
 import { studySkillsLessons, studySkillsQuestions, studySkillsFlashcards } from "./content/study-skills";
 import { withTaglish } from "./question-taglish";
@@ -116,6 +118,7 @@ export const allLessons: Lesson[] = withTeacherNotes([
   ...deepDivesO,
   ...deepDivesP,
   ...deepDivesQ,
+  ...deepDivesR,
   ...studySkillsLessons,
   ...examMasteryLessons,
 ]);
@@ -145,6 +148,7 @@ export const allQuestions: Question[] = withTaglish(withFifthOptions([
   ...deepDiveMNQuestions,
   ...deepDiveOPQuestions,
   ...deepDiveQQuestions,
+  ...deepDiveRQuestions,
   ...hardScenarioQuestions,
   ...studySkillsQuestions,
   ...examMasteryQuestions,
@@ -175,6 +179,7 @@ export const allFlashcards: Flashcard[] = [
   ...deepDiveMNFlashcards,
   ...deepDiveOPFlashcards,
   ...deepDiveQQFlashcards,
+  ...deepDiveRFlashcards,
   ...studySkillsFlashcards,
   ...examMasteryFlashcards,
 ];
