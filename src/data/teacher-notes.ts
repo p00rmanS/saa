@@ -621,13 +621,13 @@ const NOTES: Record<string, TeacherNotes> = {
   },
   "aws-certificate-manager": {
     english:
-      "ACM provisions, manages and automatically renews public TLS certificates, which are free when used with integrated services such as CloudFront, Application Load Balancers and API Gateway. You cannot install an ACM public certificate directly on an EC2 instance. A CloudFront certificate must be requested in us-east-1.",
+      "ACM provisions, manages and automatically renews public TLS certificates, which are free when used with integrated services such as CloudFront, Application Load Balancers and API Gateway. A standard ACM public certificate cannot be installed on an EC2 instance. Since June 2025 you can instead request an exportable public certificate, for a fee, to use on EC2 or on-premises. A CloudFront certificate must be requested in us-east-1.",
     taglish:
-      "Ang ACM ay nagpo-provision, nangangasiwa at awtomatikong nagre-renew ng public TLS certificates, libre kapag ginamit sa integrated services gaya ng CloudFront, Application Load Balancer at API Gateway. Hindi mo mailalagay ang ACM public certificate diretso sa EC2 instance. Ang certificate para sa CloudFront ay dapat hilingin sa us-east-1.",
+      "Ang ACM ay nagpo-provision, nangangasiwa at awtomatikong nagre-renew ng public TLS certificates, libre kapag ginamit sa integrated services gaya ng CloudFront, Application Load Balancer at API Gateway. Hindi mailalagay sa EC2 ang standard na ACM public certificate. Mula June 2025, puwede nang humiling ng exportable na public certificate, may bayad, para sa EC2 o on-premises. Ang certificate para sa CloudFront ay dapat hilingin sa us-east-1.",
     proTips: [
       "HTTPS on an ALB or CloudFront with automatic renewal is ACM.",
       "A certificate for CloudFront must live in us-east-1.",
-      "ACM certificates cannot be exported for use on EC2.",
+      "Older exam questions assume ACM public certificates cannot go on EC2. Exporting only works if the certificate was requested as exportable.",
     ],
   },
   "well-architected-framework-pillars": {
@@ -660,7 +660,7 @@ const NOTES: Record<string, TeacherNotes> = {
     proTips: [
       "Vulnerability scanning of instances and container images is Inspector.",
       "Active threat detection from logs is GuardDuty.",
-      "Instances need the SSM Agent for Inspector to scan them.",
+      "EC2 scanning uses the SSM Agent, and hybrid scan mode can also scan eligible instances agentlessly from EBS snapshots.",
     ],
   },
   "amazon-macie": {
