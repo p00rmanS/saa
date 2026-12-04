@@ -1,3 +1,9 @@
+import { batch1 } from "./teacher-notes-more/batch-1";
+import { batch2 } from "./teacher-notes-more/batch-2";
+import { batch3 } from "./teacher-notes-more/batch-3";
+import { batch4 } from "./teacher-notes-more/batch-4";
+import { batch5 } from "./teacher-notes-more/batch-5";
+import { batch6 } from "./teacher-notes-more/batch-6";
 import type { Lesson, TeacherNotes } from "@/lib/types";
 
 // Teacher's notes are added on top of the original lessons without changing them: a plain-language
@@ -675,6 +681,8 @@ const NOTES: Record<string, TeacherNotes> = {
     ],
   },
 };
+
+for (const batch of [batch1, batch2, batch3, batch4, batch5, batch6]) Object.assign(NOTES, batch);
 
 export function withTeacherNotes(lessons: Lesson[]): Lesson[] {
   return lessons.map((l) => (NOTES[l.id] ? { ...l, teacherNotes: NOTES[l.id] } : l));

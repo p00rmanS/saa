@@ -656,7 +656,8 @@ Proton shows services still on an older template version`,
     examKeywords: ["inventory on-premises servers", "server dependencies", "utilisation data", "agentless", "plan migration"],
     examTraps: [
       "Discovery finds and assesses. It does not move servers. That is Application Migration Service.",
-      "The agentless connector works for VMware only. Other environments need the agent.",
+      "Agentless collection covers VMware environments (the Agentless Collector replaced the older Discovery Connector). Other environments need the agent.",
+      "Closed to new customers since November 7, 2025. AWS points new users to AWS Transform, though exam questions may still name this service.",
     ],
     architectureDiagram: `On premises:  [VMware vCenter] <-- Agentless Connector
               [Servers + Discovery Agent: processes, connections]
@@ -721,6 +722,7 @@ Proton shows services still on an older template version`,
     examKeywords: ["track migration progress", "lift and shift", "rehost", "replatform", "refactor", "retire", "repurchase"],
     examTraps: [
       "Migration Hub tracks. It does not perform the migration.",
+      "Closed to new customers since November 7, 2025. AWS points new users to AWS Transform, though exam questions may still name this service.",
       "Lift and shift is rehost. Moving a database to RDS with no redesign is replatform.",
       "Retire is the cheapest migration. Do not migrate applications nobody uses.",
     ],
