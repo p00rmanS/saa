@@ -175,12 +175,12 @@ export const deepDiveQuestions: Question[] = [
   // ---- EBS ----
   mk(
     "ebs-volume-types-snapshots", 1, 3, "easy",
-    "A production relational database needs sustained 40,000 IOPS with consistent low latency. Which EBS volume type should be used?",
+    "A production relational database needs sustained 120,000 IOPS with consistent sub-millisecond latency on a single volume. Which EBS volume type should be used?",
     ["gp3", "st1", "io2", "sc1"],
     "c",
     "Provisioned IOPS io2 volumes are built for latency-sensitive databases needing high, consistent IOPS beyond what gp3 offers.",
     [
-      "gp3 tops out at 16,000 IOPS, below the requirement.",
+      "gp3 tops out at 80,000 IOPS per volume, below the requirement.",
       "st1 is throughput-optimised HDD for sequential workloads and cannot deliver high random IOPS.",
       "io2 supports high provisioned IOPS with consistent performance.",
       "sc1 is cold HDD for infrequently accessed data.",
@@ -593,7 +593,7 @@ export const deepDiveFlashcards: Flashcard[] = [
   fc("s3-security-encryption", 2, 1, "Storage", "SSE-S3 vs SSE-KMS vs SSE-C?", "SSE-S3: S3 manages keys (default). SSE-KMS: you control the KMS key and get CloudTrail logs. SSE-C: you supply the key on every request."),
   fc("s3-security-encryption", 3, 1, "Storage", "How do you force HTTPS on an S3 bucket?", "Add a bucket policy that denies requests where aws:SecureTransport is false."),
 
-  fc("ebs-volume-types-snapshots", 1, 3, "Storage", "gp3 baseline performance?", "3,000 IOPS and 125 MiB/s included, scalable independently up to 16,000 IOPS and 1,000 MiB/s."),
+  fc("ebs-volume-types-snapshots", 1, 3, "Storage", "gp3 baseline performance?", "3,000 IOPS and 125 MiB/s included, scalable independently up to 80,000 IOPS and 2,000 MiB/s (since September 2025)."),
   fc("ebs-volume-types-snapshots", 2, 1, "Storage", "How do you encrypt an existing unencrypted EBS volume?", "Snapshot it, copy the snapshot with encryption enabled, then create a new volume from the encrypted copy."),
   fc("ebs-volume-types-snapshots", 3, 2, "Storage", "How do you move an EBS volume to another AZ or Region?", "Take a snapshot, create a volume from it in the target AZ, or copy the snapshot to the other Region first."),
 
