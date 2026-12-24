@@ -1,3 +1,6 @@
+import { iamStorageTaglish } from "./taglish-more/iam-storage";
+import { computeContainersTaglish } from "./taglish-more/compute-containers";
+import { networkDatabaseTaglish } from "./taglish-more/network-database";
 import type { Question } from "@/lib/types";
 
 // Taglish versions of answer explanations, keyed by question id. Kept apart from the question
@@ -78,6 +81,8 @@ const TAGLISH: Record<string, string> = {
   "q-ccp-to-saa-bridge-how-to-think-2": "Una, i-underline ang goal, limiting phrases at hard facts, tapos alisin ang mga option na lumalabag. Mas maaasahan ito kaysa pumili ng pamilyar na pangalan.",
   "q-ccp-to-saa-bridge-how-to-think-3": "Ang hard limit gaya ng 15-minutong maximum ng Lambda ay nag-eeliminate ng option kahit maganda ang iba pang bahagi nito.",
 };
+
+Object.assign(TAGLISH, iamStorageTaglish, computeContainersTaglish, networkDatabaseTaglish);
 
 export function withTaglish(questions: Question[]): Question[] {
   return questions.map((q) => (TAGLISH[q.id] ? { ...q, taglishExplanation: TAGLISH[q.id] } : q));

@@ -362,7 +362,7 @@ export const deepDiveEFlashcards: Flashcard[] = [
 
   fc("aurora-features-endpoints", 1, 3, "Database", "Aurora endpoint types?", "Cluster (writer), reader (load-balances replicas), custom (chosen instances), instance (single instance)."),
   fc("aurora-features-endpoints", 2, 2, "Database", "Aurora Backtrack vs point-in-time restore?", "Backtrack rewinds the existing Aurora MySQL cluster in place within a window up to 72 hours. PITR creates a new cluster."),
-  fc("aurora-features-endpoints", 3, 2, "Database", "Aurora storage facts?", "Six copies across three AZs, auto-grows to 128 TiB, up to 15 replicas, failover in about 30 seconds."),
+  fc("aurora-features-endpoints", 3, 2, "Database", "Aurora storage facts?", "Six copies across three AZs, auto-grows to 256 TiB, up to 15 replicas, failover in about 30 seconds."),
 
   fc("containers-ecs-eks-fargate-decision", 1, 1, "Containers", "Task role vs task execution role?", "Execution role: ECS pulls images, writes logs, fetches secrets. Task role: what your application code uses to call AWS services."),
   fc("containers-ecs-eks-fargate-decision", 2, 3, "Containers", "When must you use EC2 instead of Fargate?", "For GPUs, privileged containers, host-level access or custom kernel settings."),
