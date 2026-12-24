@@ -1,3 +1,7 @@
+import { integrationAnalyticsMigrationTaglish } from "./taglish-more/integration-analytics-migration";
+import { securityMonitoringTaglish } from "./taglish-more/security-monitoring";
+import { resilienceCostMasteryTaglish } from "./taglish-more/resilience-cost-mastery";
+import { basicsMiscTaglish } from "./taglish-more/basics-misc";
 import { iamStorageTaglish } from "./taglish-more/iam-storage";
 import { computeContainersTaglish } from "./taglish-more/compute-containers";
 import { networkDatabaseTaglish } from "./taglish-more/network-database";
@@ -82,7 +86,7 @@ const TAGLISH: Record<string, string> = {
   "q-ccp-to-saa-bridge-how-to-think-3": "Ang hard limit gaya ng 15-minutong maximum ng Lambda ay nag-eeliminate ng option kahit maganda ang iba pang bahagi nito.",
 };
 
-Object.assign(TAGLISH, iamStorageTaglish, computeContainersTaglish, networkDatabaseTaglish);
+Object.assign(TAGLISH, iamStorageTaglish, computeContainersTaglish, networkDatabaseTaglish, integrationAnalyticsMigrationTaglish, securityMonitoringTaglish, resilienceCostMasteryTaglish, basicsMiscTaglish);
 
 export function withTaglish(questions: Question[]): Question[] {
   return questions.map((q) => (TAGLISH[q.id] ? { ...q, taglishExplanation: TAGLISH[q.id] } : q));
